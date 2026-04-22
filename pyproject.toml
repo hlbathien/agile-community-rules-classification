@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agile-community-rules-classification"
+version = "0.1.0"
+description = "Production-ready pipeline for Agile Community Rules classification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Contributors" }
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scikit-learn>=1.4"
+]
+
+[project.optional-dependencies]
+transformers = [
+  "torch>=2.2",
+  "transformers>=4.41",
+  "datasets>=2.18",
+  "accelerate>=0.29"
+]
+semantic = [
+  "sentence-transformers>=3.0",
+  "peft>=0.11",
+  "clean-text>=0.6",
+  "tqdm>=4.66"
+]
+qwen = [
+  "vllm>=0.5",
+  "logits-processor-zoo>=0.1.4",
+  "scipy>=1.11"
+]
+dev = [
+  "pytest>=8.2",
+  "ruff>=0.6",
+  "mypy>=1.10"
+]
+full = [
+  "agile-community-rules-classification[transformers,semantic,qwen]"
+]
+
+[project.scripts]
+acrc = "agile_rules_pipeline.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

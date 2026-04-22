@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage.xml
+
+# OS / IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Artifacts
+artifacts/
+submissions/
+*.pth
+*.pt
+*.ckpt
+Qwen3Emb_Finetuned/
+
+# Data (local)
+data/
+!data/.gitkeep
